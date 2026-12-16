@@ -396,7 +396,7 @@ export const projectData = [
       "/images/vendor6.png",
     ],
     repo: "https://github.com/Tjommiboy/vendorform_evaluation",
-    demo: "https://incomparable-cascaron-bd8f01.netlify.app/",
+    demo: "https://jayform88.netlify.app/",
   },
   {
     id: "Hjerterom",
