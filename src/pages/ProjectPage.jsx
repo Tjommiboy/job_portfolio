@@ -1,10 +1,19 @@
 import { useParams } from "react-router-dom";
 import { projectData } from "../projectData/projectData";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const ProjectPage = () => {
   const { projectId } = useParams();
   const [showReflections, setShowReflections] = useState(false);
+  const [enlarged, setEnlarged] = useState(null); // the screenshot shown big
+  const dialogRef = useRef(null);
+
+  // Open a screenshot full size in a <dialog> (the browser's built-in pop-up:
+  // it traps keyboard focus and closes with Escape for free).
+  function openImage(index) {
+    setEnlarged(index);
+    dialogRef.current?.showModal();
+  }
 
   function toggleReflections() {
     setShowReflections((prev) => !prev);
@@ -16,7 +25,7 @@ const ProjectPage = () => {
   }
 
   return (
-    <div className="container mx-auto p-4 bg-[rgb(var(--color-bg)/0.6)] rounded text-[var(--generic-2)]">
+    <div className="container mx-auto p-4 glass rounded-ui text-[var(--generic-2)]">
       <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2 gap-2 justify-between">
         <h1 className="text-3xl font-bold text-gradient-secondary">
           {project.title}
@@ -26,7 +35,7 @@ const ProjectPage = () => {
             href={project.demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-gradient-to-r from-orange-500/90 to-yellow-600/60 text-white font-semibold rounded-lg px-4 py-2 shadow-md hover:shadow-xl transform hover:scale-105 transition-all duration-300 hover:bg-gradient-to-r hover:from-orange-500/90 hover:to-yellow-600/90"
+            className="bg-gradient-to-r from-orange-500/90 to-yellow-600/60 text-white font-semibold rounded-ui px-4 py-2 shadow-md hover:shadow-xl transform hover:scale-105 transition-all duration-300 hover:bg-gradient-to-r hover:from-orange-500/90 hover:to-yellow-600/90"
           >
             View Website
           </a>
@@ -36,44 +45,76 @@ const ProjectPage = () => {
             href={project.repo}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-gradient-to-r from-orange-500/90 to-yellow-600/60 text-white font-semibold rounded-lg px-4 py-2 shadow-md hover:shadow-xl transform hover:scale-105 transition-all duration-300 hover:bg-gradient-to-r hover:from-orange-500/90 hover:to-orange-600/90"
+            className="bg-gradient-to-r from-orange-500/90 to-yellow-600/60 text-white font-semibold rounded-ui px-4 py-2 shadow-md hover:shadow-xl transform hover:scale-105 transition-all duration-300 hover:bg-gradient-to-r hover:from-orange-500/90 hover:to-orange-600/90"
           >
             View Repo
           </a>
         </div>
       </div>
-      <div className="flex flex-col xl:flex-row gap-4">
-        <div className="flex-1">
+      <div>
+        <div>
           <p className="mb-2">{project.description}</p>
 
-          <ul className="flex flex-wrap gap-2">
+          <h2 className="mt-4 mb-2 text-sm font-semibold uppercase tracking-wide">
+            Features
+          </h2>
+          {/* list-disc = bullet points; marker: colours only the bullets;
+              sm:columns-2 = two columns from 640px up */}
+          <ul className="list-disc pl-5 space-y-1 text-sm marker:text-orange-500 sm:columns-2 gap-x-8">
             {project.features.map((feature, index) => (
-              <li key={index}>
-                <span className="bg-yellow-200/20 backdrop-blur px-3 py-1 rounded-full text-sm font-medium">
-                  {feature}
-                </span>
-              </li>
+              <li key={index}>{feature}</li>
             ))}
           </ul>
         </div>
 
-        <div className="grid bg-amber-100/20 grid-cols-2 gap-4 xl:w-1/2 self-start shadow-2xl  p-2 rounded-lg ">
+        {/* Small thumbnails; click (or Enter) to see one full size */}
+        <h2 className="mt-4 mb-2 text-sm font-semibold uppercase tracking-wide">
+          Screenshots
+        </h2>
+        <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2">
           {project.images.map((src, index) => (
-            <img
+            <button
               key={index}
-              src={src}
-              alt={`${project.title} Screenshot ${index + 1}`}
-              className="w-full h-auto aspect-[4/3] object-fit rounded shadow-2xl bg-amber-50"
-            />
+              type="button"
+              onClick={() => openImage(index)}
+              aria-label={`Enlarge screenshot ${index + 1}`}
+              className="rounded-ui overflow-hidden hover:opacity-80 transition-opacity"
+            >
+              <img
+                src={src}
+                alt={`${project.title} screenshot ${index + 1}`}
+                className="w-full aspect-[4/3] object-cover object-top"
+              />
+            </button>
           ))}
         </div>
       </div>
+
+      <dialog
+        ref={dialogRef}
+        onClose={() => setEnlarged(null)}
+        onClick={(e) => e.target === dialogRef.current && dialogRef.current.close()}
+        className="p-0 rounded-ui bg-transparent max-w-[95vw] max-h-[90vh] backdrop:bg-black/80"
+      >
+        {enlarged !== null && (
+          <img
+            src={project.images[enlarged]}
+            alt={`${project.title} screenshot ${enlarged + 1}, full size`}
+            className="max-w-[95vw] max-h-[78vh] object-contain"
+          />
+        )}
+        <form method="dialog" className="text-center">
+          <button className="mt-2 px-4 py-2 rounded-ui bg-orange-700 text-white">
+            Close
+          </button>
+        </form>
+      </dialog>
 
       <div className="flex justify-end flex-wrap gap-2 mt-3">
         {/* Reflections button: neutral */}
         <button
           onClick={toggleReflections}
-          className="bg-gradient-to-r from-gray-300/70 to-gray-400/70 text-gray-800 font-semibold rounded-lg px-4 py-2 shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-300 hover:bg-gradient-to-r hover:from-gray-300/90 hover:to-gray-400/90 hover:text-gray-900 "
+          className="bg-gradient-to-r from-gray-300/70 to-gray-400/70 text-gray-800 font-semibold rounded-ui px-4 py-2 shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-300 hover:bg-gradient-to-r hover:from-gray-300/90 hover:to-gray-400/90 hover:text-gray-900 "
         >
           {showReflections ? "Hide Reflections" : "Project Reflections"}
         </button>
@@ -91,11 +132,11 @@ const ProjectPage = () => {
 
       <h2 className="mt-6 text-xl font-semibold">Built with:</h2>
       <section className="flex mt-2">
-        <ul className="flex bg-yellow-200/20 p-2 rounded-lg flex-wrap gap-4 p-0 list-none">
+        <ul className="flex bg-amber-200/20 p-2 rounded-ui flex-wrap gap-4 p-0 list-none">
           {project.techStack.map((tech) => (
             <li
               key={tech.name}
-              className="flex items-center gap-2 bg-gray-600 px-2 py-1 rounded"
+              className="flex items-center gap-2 bg-[var(--chip-bg)] px-2 py-1 rounded-ui"
             >
               {tech.logo && (
                 <img

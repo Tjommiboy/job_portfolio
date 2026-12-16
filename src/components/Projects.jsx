@@ -3,22 +3,29 @@ import { Link } from "react-router-dom";
 
 const Projects = () => {
   return (
-    <div className="container mx-auto px-4 ">
+    <div className="container mx-auto md:px-4 ">
       {/* <h2 className="text-4xl font-bold mb-6 text-center text-[var(--natural-7)] [text-shadow:3px_3px_8px_rgba(255,255,255,0.3)]">
         Project Evolution
       </h2> */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+        <ProjectCard
+          title="Hjerterom"
+          description="Website for a second-hand shop and community space in Bergen, with an item catalogue, events and news managed in Sanity CMS."
+          image="/images/hjerterom1.jpg"
+          technologies="Next.js, TypeScript, React, Sanity CMS, Vercel"
+          link="Hjerterom"
+        />
         <ProjectCard
           title="Vendor Form"
           description="This vendor-form is created for company´s to evaluate vendors and their products.This project was built using Claude AI."
-          image="images/vendorform.png"
+          image="images/vendorform.jpg"
           technologies="React, Tailwind, Vite, CSS, GitHub,JSON,Render,Netlify"
           link="Vendorform"
         />
         <ProjectCard
           title="Holidaze"
           description="Holidaze is an accommodation platform."
-          image="images/holidaze11.png"
+          image="images/holidaze11.jpg"
           technologies="React, Tailwind, Vite, CSS, GitHub, REST API, JSON,Netlify,Figma"
           link="Exam_Project"
         />

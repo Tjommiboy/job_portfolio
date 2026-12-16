@@ -1,11 +1,11 @@
 // ContactForm.jsx
 export default function ContactForm() {
   return (
-    <div className="container mx-auto px-4 ">
+    <div className="container mx-auto md:px-4 ">
       <h2 className="text-4xl font-bold mb-6 text-center block text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-400  [text-shadow:0px_3px_8px_rgba(255,255,255,0.2)]">
         Contact Me
       </h2>
-      <div className="max-w-lg mx-auto bg-slate-900/50 backdrop-blur-sm rounded-xl p-8 border border-slate-800">
+      <div className="max-w-lg mx-auto glass rounded-ui p-5 md:p-8">
         {/* Step 1: CONNECT FORM */}
         <form
           action="https://formsubmit.co/anandchetty5071@gmail.com"
@@ -25,9 +25,10 @@ export default function ContactForm() {
             </label>
             <input
               type="text"
+              id="name"
               name="name"
               required
-              className="w-full text-orange-300 bg-orange-500/10 px-4 py-2 border border-teal-500/20 rounded-md focus:outline-none "
+              className="w-full text-[var(--input-text)] bg-orange-500/10 px-4 py-2 border border-[var(--input-border)] rounded-ui focus:outline-none focus:ring-2 focus:ring-orange-400"
             />
           </div>
 
@@ -40,9 +41,10 @@ export default function ContactForm() {
             </label>
             <input
               type="email"
+              id="email"
               name="email"
               required
-              className="w-full text-orange-300 bg-orange-500/10 px-4 py-2 border border-teal-500/20 rounded-md focus:outline-none"
+              className="w-full text-[var(--input-text)] bg-orange-500/10 px-4 py-2 border border-[var(--input-border)] rounded-ui focus:outline-none focus:ring-2 focus:ring-orange-400"
             />
           </div>
 
@@ -54,17 +56,18 @@ export default function ContactForm() {
               Message
             </label>
             <textarea
+              id="message"
               name="message"
               rows="5"
               required
-              className="w-full text-orange-300 bg-orange-500/10  px-4 py-2 border border-teal-500/20 rounded-md focus:outline-none"
+              className="w-full text-[var(--input-text)] bg-orange-500/10  px-4 py-2 border border-[var(--input-border)] rounded-ui focus:outline-none focus:ring-2 focus:ring-orange-400"
             ></textarea>
           </div>
 
           {/* Step 3: SUBMIT FORM */}
           <button
             type="submit"
-            className="w-full  text-white-500  bg-orange-600/50 p-2 rounded hover:bg-orange-700 hover:text-white  transition-colors duration-200 hover:animate-pulse-once"
+            className="w-full text-white bg-orange-700 p-2 rounded-ui hover:bg-orange-800 transition-colors duration-200 hover:animate-pulse-once"
           >
             Send Message
           </button>
