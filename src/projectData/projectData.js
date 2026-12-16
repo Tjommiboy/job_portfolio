@@ -412,7 +412,7 @@ export const projectData = [
       "Volunteer and partner pages",
       "Contact page with map",
     ],
-    reflections: `TODO: write your own reflections on the Hjerterom project here.`,
+    reflections: `TODO:add my reflection here`,
     techStack: [
       {
         name: "TypeScript",
