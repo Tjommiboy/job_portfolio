@@ -96,7 +96,7 @@ export default function ChatBot() {
   if (!isOpen) {
     return (
       <button
-        className="w-[90%] bg-gradient-to-r from-orange-400/30 to-rose-300/30 hover:from-orange-400/60 hover:to-rose-300/50 text-[var(--text-strong)] px-2 py-3 rounded shadow-lg flex items-center transition-all duration-500 hover:scale-105 hover:shadow-xl mt-1"
+        className="w-[90%] bg-gradient-to-r from-orange-400/30 to-rose-300/30 hover:from-orange-400/60 hover:to-rose-300/50 text-[var(--text-strong)] px-2 py-3 rounded-ui shadow-lg flex items-center transition-all duration-500 hover:scale-105 hover:shadow-xl mt-1"
         onClick={() => setIsOpen(true)}
       >
         <MessageCircle className="size-5 mr-2" />
@@ -109,7 +109,7 @@ export default function ChatBot() {
     <Draggable nodeRef={nodeRef} cancel=".no-drag">
       <div
         ref={nodeRef}
-        className="fixed bottom-4 left-70 bg-gray-900 text-white rounded shadow-lg flex flex-col overflow-hidden
+        className="fixed bottom-4 left-70 bg-gray-900 text-white rounded-ui shadow-lg flex flex-col overflow-hidden
         w-11/12 max-w-sm md:w-96 lg:w-[320px]"
         style={{ height }}
       >
@@ -118,7 +118,7 @@ export default function ChatBot() {
           <h2 className="text-lg font-semibold">Portfolio Guide</h2>
 
           <button
-            className="text-white px-2 py-1 hover:bg-gray-700 rounded no-drag"
+            className="text-white px-2 py-1 hover:bg-gray-700 rounded-ui no-drag"
             onClick={() => setIsOpen(false)}
             aria-label="Close chat"
           >
@@ -140,7 +140,7 @@ export default function ChatBot() {
               }`}
             >
               <div
-                className={`inline-block px-3 py-2 rounded-lg break-words max-w-[80%] ${
+                className={`inline-block px-3 py-2 rounded-ui break-words max-w-[80%] ${
                   msg.sender === "user" ? "bg-blue-700" : "bg-gray-700"
                 }`}
               >
@@ -175,12 +175,12 @@ export default function ChatBot() {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask me anything..."
             aria-label="Your question"
-            className="flex-1 px-3 py-2 rounded text-black"
+            className="flex-1 px-3 py-2 rounded-ui text-black"
           />
 
           <button
             type="submit"
-            className="bg-green-600 px-3 py-2 rounded hover:bg-green-700 transition-colors"
+            className="bg-green-600 px-3 py-2 rounded-ui hover:bg-green-700 transition-colors"
           >
             Send
           </button>

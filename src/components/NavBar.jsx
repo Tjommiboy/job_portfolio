@@ -4,6 +4,7 @@ import { FaLinkedin, FaGithub, FaFileAlt } from "react-icons/fa";
 import Calender from "./Calender";
 import ChatBot from "./ChatBot";
 import ThemeToggle from "./ThemeToggle";
+import { Menu, X } from "lucide-react";
 
 const NavBar = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -16,12 +17,19 @@ const NavBar = () => {
       }
     };
 
+    // Escape closes the menu (keyboard users)
+    const handleEscape = (event) => {
+      if (event.key === "Escape") setIsSidebarOpen(false);
+    };
+
     if (isSidebarOpen) {
       document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("keydown", handleEscape);
     }
 
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, [isSidebarOpen]);
 
@@ -33,16 +41,19 @@ const NavBar = () => {
     <>
       {/* Toggle Button (Mobile Only) */}
       {!isSidebarOpen && (
-        <div className="md:hidden p-1 z-50 sticky top-0">
+        <header className="md:hidden glass sticky top-0 z-50 flex items-center justify-between px-3 py-2 border-x-0 border-t-0">
+          <span className="text-lg text-gradient-secondary font-bold">
+            My Portfolio
+          </span>
           <button
             onClick={() => setIsSidebarOpen(true)}
-            className="bg-orange-700     text-orange-300 px-3 py-1 rounded"
+            className="size-9 shrink-0 flex items-center justify-center bg-gradient-title text-[var(--on-accent)] rounded-ui"
             aria-label="Open menu"
             aria-expanded={isSidebarOpen}
           >
-            <span aria-hidden="true">☰</span>
+            <Menu className="size-5" aria-hidden="true" />
           </button>
-        </div>
+        </header>
       )}
 
       {/* Overlay (Mobile Only) */}
@@ -58,19 +69,19 @@ const NavBar = () => {
         ref={sidebarRef}
         className={`text-[var(--natural-4)] p-4 transition-all duration-300 z-40
           ${isSidebarOpen ? "block" : "hidden"} md:block
-          fixed md:static top-0 left-0 h-full md:h-screen md:w-[13rem] md:shrink-0 w-[90%] max-w-[230px]
-          bg-[rgb(var(--color-bg))] md:bg-[rgb(var(--color-bg)/0.6)] space-y-4
+          fixed md:sticky md:self-start overflow-y-auto top-0 max-md:right-0 md:left-0 h-full md:h-screen md:w-[13rem] md:shrink-0 w-[90%] max-w-[230px]
+          max-md:bg-[rgb(var(--color-bg))] md:glass md:border-y-0 md:border-l-0 space-y-4
         `}
       >
         {/* Close Button (Mobile Only) */}
         {isSidebarOpen && (
-          <div className="md:hidden flex">
+          <div className="md:hidden flex justify-end">
             <button
               onClick={closeSidebar}
-              className="bg-orange-700     text-orange-300 px-3 py-1 rounded"
+              className="size-9 shrink-0 flex items-center justify-center bg-gradient-title text-[var(--on-accent)] rounded-ui"
               aria-label="Close menu"
             >
-              <span aria-hidden="true">✕</span>
+              <X className="size-5" aria-hidden="true" />
             </button>
           </div>
         )}
@@ -95,7 +106,7 @@ const NavBar = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeSidebar}
-              className="w-[90%] mb-1 flex items-center gap-2 px-2 py-2 bg-sky-400/10 rounded
+              className="w-[90%] mb-1 flex items-center gap-2 px-2 py-2 bg-sky-400/10 rounded-ui
                           text-[var(--text-muted)]
                            hover:text-[#8B0000]
                             hover:bg-amber-50/80"
@@ -108,7 +119,7 @@ const NavBar = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeSidebar}
-              className="w-[90%] mb-1 flex items-center gap-2  px-2 py-2 bg-sky-400/10 rounded text-[var(--text-muted)] hover:text-blue-800 hover:bg-amber-50/80"
+              className="w-[90%] mb-1 flex items-center gap-2  px-2 py-2 bg-sky-400/10 rounded-ui text-[var(--text-muted)] hover:text-blue-800 hover:bg-amber-50/80"
             >
               <FaLinkedin className="text-xl" />
               LinkedIn
@@ -118,7 +129,7 @@ const NavBar = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeSidebar}
-              className="w-[90%] flex items-center gap-2  px-2 py-2 bg-sky-400/10 rounded text-[var(--text-muted)] hover:text-zinc-800
+              className="w-[90%] flex items-center gap-2  px-2 py-2 bg-sky-400/10 rounded-ui text-[var(--text-muted)] hover:text-zinc-800
               hover:bg-amber-50/80"
             >
               <FaGithub className="text-xl" />

@@ -29,7 +29,7 @@ export default function ThemeToggle() {
       onClick={() => setTheme(isLight ? "dark" : "light")}
       aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
       title={isLight ? "Dark mode" : "Light mode"}
-      className="p-1.5 rounded text-[var(--text-muted)] hover:text-zinc-800 hover:bg-amber-50/80"
+      className="p-1.5 rounded-ui text-[var(--text-muted)] hover:text-zinc-800 hover:bg-amber-50/80"
     >
       {isLight ? (
         <Moon className="size-4" aria-hidden="true" />

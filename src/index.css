@@ -40,19 +40,31 @@ select:focus-visible,
   --natural-8: #ac8500;
   --natural-9: #725400;
   --transparent-bg: rgba(60, 60, 60, 0.8);
-  --color-bg: 6 10 18;
+  --color-bg: 12 16 24;
   --gradient-primary: linear-gradient(to right, #0d9488, #0891b2);
   --gradient-secondary: linear-gradient(to right, #f97316, #f59e0b);
 
   /* Theme colours (dark mode values). html.light below swaps them. */
   --text-strong: #ffffff; /* big headings */
-  --text-muted: rgb(255 251 235 / 0.5); /* sidebar links, clock */
+  --text-muted: rgb(255 251 235 / 0.6); /* sidebar links, clock */
   --input-text: #fdba74; /* contact form text */
-  --panel-border: #1e293b;
   --chip-bg: #4b5563; /* "Built with" tags */
   --title-via: #fde68a; /* project card title gradient */
   --title-end: #fef9c3;
-  --input-border: #5b6b7a; /* form field outline (needs 3:1 contrast) */
+  --input-border: #6b7b8a; /* form field outline (needs 3:1 contrast) */
+
+  /* Corner rounding for the whole site: change it here, it changes everywhere */
+  --radius-ui: 6px;
+  --on-accent: #0f172a; /* icon/text colour on the orange gradient */
+
+  /* Glass panels (dark mode values) */
+  --glass-tint: rgb(
+    16 19 26 / 0.6
+  ); /* the colour of the glass: this is what keeps text readable */
+  --glass-edge: rgb(255 255 255 / 0.12); /* thin bright edge */
+  --glass-shine: rgb(255 255 255 / 0.08); /* light catching the top edge */
+  --glass-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  --glass-solid: rgb(24 27 34); /* used when glass is switched off */
 }
 
 /* LIGHT MODE: ThemeToggle puts class="light" on <html>.
@@ -60,18 +72,23 @@ select:focus-visible,
    var(--...) picks up the new colours automatically. */
 html.light {
   color-scheme: light;
-  --color-bg: 244 240 233; /* panels: soft warm off-white, not pure white */
+  --color-bg: 236 231 223; /* panels: soft warm off-white, not pure white */
   --transparent-bg: rgba(255, 255, 255, 0.85);
   --generic-2: #2f4f4c; /* body text: dark teal instead of light teal */
   --natural-4: #1f2937;
   --text-strong: #0f172a;
   --text-muted: #334155;
   --input-text: #9a3412;
-  --panel-border: #cbd5e1;
   --chip-bg: #e2e8f0;
   --title-via: #d97706;
   --title-end: #b45309;
   --input-border: #635a50;
+  --on-accent: #ffffff; /* white on the dark brown gradient */
+  --glass-tint: rgb(236 231 223 / 0.6);
+  --glass-edge: rgb(255 255 255 / 0.55);
+  --glass-shine: rgb(255 255 255 / 0.5);
+  --glass-shadow: 0 8px 24px rgb(80 60 40 / 0.12);
+  --glass-solid: rgb(232 227 218);
 }
 
 /* WCAG contrast: the orange/yellow gradient text is too pale on the light
@@ -112,17 +129,33 @@ html.light .text-gradient-secondary {
 /* Background: dark sand dunes drawn with CSS gradients (no image file).
    The layers are listed top to bottom; the first one is drawn on top. */
 body {
-  background-color: #0a0a0b;
+  background-color: #121214;
   background-image:
     /* 1: shadow towards the bottom-right corner */
     linear-gradient(145deg, transparent 35%, rgba(0, 0, 0, 0.65) 100%),
     /* 2: the dune ridges, kept calm: one set of wide, soft waves.
        Rings from a centre far off-screen, so you only see gentle curves. */
-    repeating-radial-gradient(ellipse 150% 100% at 115% 160%, transparent 0, rgba(255, 255, 255, 0.03) 40px, transparent 70px, rgba(0, 0, 0, 0.2) 100px, transparent 130px),
+    repeating-radial-gradient(
+        ellipse 150% 100% at 115% 160%,
+        transparent 0,
+        rgba(255, 255, 255, 0.03) 40px,
+        transparent 70px,
+        rgba(0, 0, 0, 0.2) 100px,
+        transparent 130px
+      ),
     /* 3: a faint second patch of light, off-centre */
-    radial-gradient(ellipse 60% 40% at 70% 35%, rgba(60, 60, 64, 0.25), transparent 70%),
+    radial-gradient(
+        ellipse 60% 40% at 70% 35%,
+        rgba(60, 60, 64, 0.25),
+        transparent 70%
+      ),
     /* 4: soft light from the top-left */
-    radial-gradient(ellipse 90% 70% at 20% 15%, #2e2e30 0%, #18181a 45%, #0a0a0b 85%);
+    radial-gradient(
+        ellipse 90% 70% at 20% 15%,
+        #38383b 0%,
+        #202023 45%,
+        #121214 85%
+      );
   background-size: 100% 100%;
   background-attachment: fixed; /* stays still while you scroll */
 }
@@ -130,12 +163,28 @@ body {
 /* Light mode background: the same dunes in pale sand.
    Same 4 layers as above; only the colours change. */
 html.light body {
-  background-color: #d6cfc3;
+  background-color: #cbc3b6;
   background-image:
     linear-gradient(145deg, transparent 35%, rgba(120, 100, 80, 0.25) 100%),
-    repeating-radial-gradient(ellipse 150% 100% at 115% 160%, transparent 0, rgba(255, 255, 255, 0.15) 40px, transparent 70px, rgba(120, 100, 80, 0.08) 100px, transparent 130px),
-    radial-gradient(ellipse 60% 40% at 70% 35%, rgba(255, 255, 255, 0.12), transparent 70%),
-    radial-gradient(ellipse 90% 70% at 20% 15%, #e8e3da 0%, #d9d2c6 45%, #c9c0b2 85%);
+    repeating-radial-gradient(
+      ellipse 150% 100% at 115% 160%,
+      transparent 0,
+      rgba(255, 255, 255, 0.15) 40px,
+      transparent 70px,
+      rgba(120, 100, 80, 0.08) 100px,
+      transparent 130px
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 70% 35%,
+      rgba(255, 255, 255, 0.12),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 90% 70% at 20% 15%,
+      #ded8ce 0%,
+      #cec6b9 45%,
+      #bdb3a4 85%
+    );
 }
 
 .logo {
@@ -196,4 +245,55 @@ html.light body {
 }
 html.light .nav-links {
   border-top-color: rgba(0, 0, 0, 0.15);
+}
+
+/* GLASS: one reusable class for every panel (sidebar, cards, form, text boxes).
+   Put in @layer components so Tailwind's md:, hover: etc. work with it,
+   and normal Tailwind classes can still override it. */
+@layer components {
+  .glass {
+    background-color: var(--glass-tint);
+    /* blur what is behind the panel; saturate keeps the colours rich */
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid var(--glass-edge);
+    /* inset = a 1px shine along the inside top edge, makes the glass look thick */
+    box-shadow:
+      inset 0 1px 0 var(--glass-shine),
+      var(--glass-shadow);
+  }
+}
+
+/* Old browsers without backdrop-filter: use a solid panel instead. */
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .glass {
+    background-color: var(--glass-solid);
+  }
+}
+
+/* Accessibility: people who turn on "Reduce transparency" get solid panels. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background-color: var(--glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* One border-radius for everything (buttons, inputs, cards, panels, images).
+   Used as className="rounded-ui". In @layer utilities so hover:, md: etc. work. */
+@layer utilities {
+  .rounded-ui {
+    border-radius: var(--radius-ui);
+  }
+}
+
+/* Same gradient as the "My Portfolio" title, as a background (menu buttons). */
+.bg-gradient-title {
+  background-image: var(--gradient-secondary);
+}
+html.light .bg-gradient-title {
+  background-image: linear-gradient(to right, #7c2d12, #78350f);
 }

@@ -30,7 +30,7 @@ const Calender = () => {
   return (
     <div
       id="calendar"
-      className="bg-sky-800/20 border-gray-800 w-[90%] rounded "
+      className="bg-sky-800/20 border-gray-800 w-[90%] rounded-ui "
     >
       <p id="date" className="text-[var(--text-muted)] ">
         {dateTime.date}

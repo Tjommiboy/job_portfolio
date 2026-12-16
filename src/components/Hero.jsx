@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 const Hero = () => {
   return (
-    <div className="container flex flex-col lg:flex-row justify-center items-stretch p-2 rounded gap-3">
+    <div className="container flex flex-col lg:flex-row justify-center items-stretch p-2 rounded-ui gap-3">
       {/* TEXT COLUMN */}
       <div className="lg:w-1/2 flex flex-col">
         {/* H1 */}
@@ -14,15 +14,15 @@ const Hero = () => {
           Frontend Developer
         </h1>
 
-        <div className="block lg:hidden bg-[rgb(var(--color-bg)/0.4)] p-2 rounded my-2">
+        <div className="block lg:hidden glass p-2 rounded-ui my-2">
           <img
-            className="rounded object-cover w-full h-full lg:h-1/2"
+            className="rounded-ui object-cover w-full h-full lg:h-1/2"
             src="/images/Portrett.jpg"
             alt="picture of Anand Chetty"
           />
         </div>
 
-        <p className="bg-[rgb(var(--color-bg)/0.6)] p-4 text-xl text-[var(--generic-2)] rounded w-full">
+        <p className="glass p-4 text-lg md:text-xl text-[var(--generic-2)] rounded-ui w-full">
           I’m a recent Higher Professional Degree graduate in Front-end
           Development from Noroff Vocational School. I mainly work with React,
           HTML, CSS, and JavaScript, and I enjoy building clean, responsive
@@ -35,9 +35,9 @@ const Hero = () => {
         </p>
       </div>
 
-      <div className="hidden lg:flex lg:w-1/2 bg-[rgb(var(--color-bg)/0.4)] p-2 rounded items-center justify-center">
+      <div className="hidden lg:flex lg:w-1/2 glass p-2 rounded-ui items-center justify-center">
         <img
-          className="rounded object-cover w-full h-full"
+          className="rounded-ui object-cover w-full h-full"
           src="/images/Portrett.jpg"
           alt="picture of Anand Chetty"
         />

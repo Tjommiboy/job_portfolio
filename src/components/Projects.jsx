@@ -3,11 +3,11 @@ import { Link } from "react-router-dom";
 
 const Projects = () => {
   return (
-    <div className="container mx-auto px-4 ">
+    <div className="container mx-auto md:px-4 ">
       {/* <h2 className="text-4xl font-bold mb-6 text-center text-[var(--natural-7)] [text-shadow:3px_3px_8px_rgba(255,255,255,0.3)]">
         Project Evolution
       </h2> */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
         <ProjectCard
           title="Hjerterom"
           description="Website for a second-hand shop and community space in Bergen, with an item catalogue, events and news managed in Sanity CMS."

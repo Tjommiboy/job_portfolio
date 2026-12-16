@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation, useOutlet } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import NavBar from "./NavBar";
@@ -39,6 +39,12 @@ export default function Layout() {
   const previousIndex = useRef(pageIndex(location.pathname));
   const direction = useRef(1);
 
+  // Every new page starts at the top. useEffect runs after React has drawn the
+  // page; [location.pathname] means "run again whenever the URL changes".
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [location.pathname]);
+
   // When the URL changes, work out which way the pages should slide.
   if (location.pathname !== previousPath.current) {
     const newIndex = pageIndex(location.pathname);
@@ -53,7 +59,7 @@ export default function Layout() {
 
       {/* relative: the leaving page is positioned inside <main>.
           overflow-x-hidden: hides pages while they are off to the side. */}
-      <main className="flex-grow p-6 overflow-x-hidden relative">
+      <main className="flex-grow p-3 md:p-6 overflow-x-hidden relative">
         {/* AnimatePresence keeps the old page on screen until its "exit"
             animation is done. mode="popLayout" lets the old and new page
             move at the same time. initial={false}: no slide on first load. */}
