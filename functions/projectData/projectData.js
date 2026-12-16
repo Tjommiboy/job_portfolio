@@ -264,4 +264,49 @@ export const projectData = [
     repo: "https://github.com/Tjommiboy/reactcourse.git",
     demo: "https://brilliant-tapioca-188d28.netlify.app/",
   },
+  {
+    id: "Hjerterom",
+    title: "Hjerterom",
+    description:
+      "Website for Hjerterom, a second-hand shop and community meeting place in Bergen that gives donated items a new life. Visitors can browse the items for sale, buy or reserve them, see upcoming events and news from the shop, and find out how to volunteer. The shop's staff update the content themselves through Sanity CMS.",
+    technologies: ["Next.js", "TypeScript", "Sanity", "Vercel"],
+    features: [
+      "Item catalogue with category filters",
+      "Buy or reserve items",
+      "Events and news from the shop",
+      "Content managed in Sanity CMS",
+      "Volunteer and partner pages",
+      "Contact page with map",
+    ],
+    reflections: `TODO: write your own reflections on the Hjerterom project here.`,
+    techStack: [
+      {
+        name: "TypeScript",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+      },
+      {
+        name: "React",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+      },
+      {
+        name: "Next.js",
+        logo: "https://cdn.simpleicons.org/nextdotjs/888888",
+      },
+      {
+        name: "Sanity CMS",
+        logo: "https://cdn.simpleicons.org/sanity/F03E2F",
+      },
+      {
+        name: "Deployment with Vercel",
+        logo: "https://cdn.simpleicons.org/vercel/888888",
+      },
+    ],
+    images: [
+      "/images/hjerterom1.jpg",
+      "/images/hjerterom2.jpg",
+      "/images/hjerterom3.jpg",
+    ],
+    repo: "https://github.com/Tjommiboy/hjerterom",
+    demo: "https://hjerterom-five.vercel.app/",
+  },
 ];

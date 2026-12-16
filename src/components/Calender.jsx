@@ -32,10 +32,10 @@ const Calender = () => {
       id="calendar"
       className="bg-sky-800/20 border-gray-800 w-[90%] rounded "
     >
-      <p id="date" className="text-amber-50/50 ">
+      <p id="date" className="text-[var(--text-muted)] ">
         {dateTime.date}
       </p>
-      <p id="time" className="text-amber-50/50 ">
+      <p id="time" className="text-[var(--text-muted)] ">
         {dateTime.time}
       </p>
     </div>

@@ -5,17 +5,47 @@ import { onRequest } from "firebase-functions/v2/https";
 import axios from "axios";
 import { projectData } from "./projectData/projectData.js";
 
+// Websites that are allowed to use this chatbot.
+// Any other website's request is refused, so it can't spend your Anthropic credits.
+const ALLOWED_ORIGINS = [
+  "https://anandchettyportfolio.netlify.app", // your live site
+  "http://localhost:5173", // Vite dev server on your Mac
+];
+
+// Simple rate limit: each visitor (IP address) gets at most
+// RATE_LIMIT_MAX questions per RATE_LIMIT_WINDOW_MS.
+const RATE_LIMIT_MAX = 10;
+const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
+const MAX_QUESTION_LENGTH = 1000; // characters
+const requestLog = new Map(); // ip -> list of request timestamps
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const recent = (requestLog.get(ip) || []).filter(
+    (time) => now - time < RATE_LIMIT_WINDOW_MS
+  );
+  recent.push(now);
+  requestLog.set(ip, recent);
+  return recent.length > RATE_LIMIT_MAX;
+}
+
 // Gen 2 Cloud Function with secret matching your terminal command: ANTHROPIC_KEY
 export const askAnthropic = onRequest(
   {
     secrets: ["ANTHROPIC_KEY"],
     memory: "512MB",
     timeoutSeconds: 60,
+    maxInstances: 1, // one copy of the function, so the rate limit above sees every request
   },
   async (req, res) => {
-    // Add CORS headers for your Netlify frontend
-    res.set("Access-Control-Allow-Origin", "*");
-    res.set("Access-Control-Allow-Methods", "GET, POST");
+    // Only allow your own site(s), not every website ("*")
+    const origin = req.headers.origin;
+    if (!ALLOWED_ORIGINS.includes(origin)) {
+      return res.status(403).json({ error: "Origin not allowed" });
+    }
+    res.set("Access-Control-Allow-Origin", origin);
+    res.set("Vary", "Origin");
+    res.set("Access-Control-Allow-Methods", "POST");
     res.set("Access-Control-Allow-Headers", "Content-Type");
 
     // Handle preflight requests
@@ -24,10 +54,23 @@ export const askAnthropic = onRequest(
       return;
     }
 
+    if (req.method !== "POST") {
+      return res.status(405).json({ error: "Use POST" });
+    }
+
+    if (isRateLimited(req.ip)) {
+      return res
+        .status(429)
+        .json({ error: "Too many questions. Please wait a minute." });
+    }
+
     try {
       const { question } = req.body;
       if (!question) {
         return res.status(400).json({ error: "Missing question" });
+      }
+      if (typeof question !== "string" || question.length > MAX_QUESTION_LENGTH) {
+        return res.status(400).json({ error: "Question is too long" });
       }
 
       // Create system prompt
@@ -49,7 +92,7 @@ ${JSON.stringify(projectData, null, 2)}
       const response = await axios.post(
         "https://api.anthropic.com/v1/messages",
         {
-          model: "claude-sonnet-4-5-20250929",
+          model: "claude-sonnet-5-5",
           max_tokens: 500,
           system: systemPrompt,
           messages: [{ role: "user", content: question }],
@@ -76,11 +119,8 @@ ${JSON.stringify(projectData, null, 2)}
       );
       console.error("=== END ERROR ===");
 
-      res.status(500).json({
-        error: "Failed to contact Anthropic",
-        details: error.response?.data?.error?.message || error.message,
-        status: error.response?.status,
-      });
+      // Details stay in your Firebase logs; visitors only see a generic message
+      res.status(500).json({ error: "Failed to contact Anthropic" });
     }
   }
 );

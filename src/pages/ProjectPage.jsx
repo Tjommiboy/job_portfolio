@@ -63,7 +63,7 @@ const ProjectPage = () => {
               key={index}
               src={src}
               alt={`${project.title} Screenshot ${index + 1}`}
-              className="w-full h-auto aspect-[4/3] object-fit rounded shadow-2xl bg-amber-50"
+              className="w-full h-auto aspect-[4/3] object-cover object-top rounded shadow-2xl bg-amber-50"
             />
           ))}
         </div>
@@ -91,11 +91,11 @@ const ProjectPage = () => {
 
       <h2 className="mt-6 text-xl font-semibold">Built with:</h2>
       <section className="flex mt-2">
-        <ul className="flex bg-yellow-200/20 p-2 rounded-lg flex-wrap gap-4 p-0 list-none">
+        <ul className="flex bg-amber-200/20 p-2 rounded-lg flex-wrap gap-4 p-0 list-none">
           {project.techStack.map((tech) => (
             <li
               key={tech.name}
-              className="flex items-center gap-2 bg-gray-600 px-2 py-1 rounded"
+              className="flex items-center gap-2 bg-[var(--chip-bg)] px-2 py-1 rounded"
             >
               {tech.logo && (
                 <img

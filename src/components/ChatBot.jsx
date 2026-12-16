@@ -96,7 +96,7 @@ export default function ChatBot() {
   if (!isOpen) {
     return (
       <button
-        className="w-[90%] bg-gradient-to-r from-orange-400/30 to-rose-300/30 hover:from-orange-400/60 hover:to-rose-300/50 text-white px-2 py-3 rounded shadow-lg flex items-center transition-all duration-500 hover:scale-105 hover:shadow-xl mt-1"
+        className="w-[90%] bg-gradient-to-r from-orange-400/30 to-rose-300/30 hover:from-orange-400/60 hover:to-rose-300/50 text-[var(--text-strong)] px-2 py-3 rounded shadow-lg flex items-center transition-all duration-500 hover:scale-105 hover:shadow-xl mt-1"
         onClick={() => setIsOpen(true)}
       >
         <MessageCircle className="size-5 mr-2" />
@@ -120,8 +120,9 @@ export default function ChatBot() {
           <button
             className="text-white px-2 py-1 hover:bg-gray-700 rounded no-drag"
             onClick={() => setIsOpen(false)}
+            aria-label="Close chat"
           >
-            X
+            <span aria-hidden="true">X</span>
           </button>
         </div>
 
@@ -173,7 +174,8 @@ export default function ChatBot() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask me anything..."
-            className="flex-1 px-3 py-2 rounded text-black focus:outline-none"
+            aria-label="Your question"
+            className="flex-1 px-3 py-2 rounded text-black"
           />
 
           <button

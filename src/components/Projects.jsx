@@ -9,16 +9,23 @@ const Projects = () => {
       </h2> */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         <ProjectCard
+          title="Hjerterom"
+          description="Website for a second-hand shop and community space in Bergen, with an item catalogue, events and news managed in Sanity CMS."
+          image="/images/hjerterom1.jpg"
+          technologies="Next.js, TypeScript, React, Sanity CMS, Vercel"
+          link="Hjerterom"
+        />
+        <ProjectCard
           title="Vendor Form"
           description="This vendor-form is created for company´s to evaluate vendors and their products.This project was built using Claude AI."
-          image="images/vendorform.png"
+          image="images/vendorform.jpg"
           technologies="React, Tailwind, Vite, CSS, GitHub,JSON,Render,Netlify"
           link="Vendorform"
         />
         <ProjectCard
           title="Holidaze"
           description="Holidaze is an accommodation platform."
-          image="images/holidaze11.png"
+          image="images/holidaze11.jpg"
           technologies="React, Tailwind, Vite, CSS, GitHub, REST API, JSON,Netlify,Figma"
           link="Exam_Project"
         />
