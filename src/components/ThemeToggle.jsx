@@ -1,24 +1,13 @@
 import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
 
-// Which theme to start with: the visitor's saved choice if there is one,
-// otherwise whatever their computer is set to (light or dark).
-function getInitialTheme() {
-  const saved = localStorage.getItem("theme");
-  if (saved === "light" || saved === "dark") return saved;
-  return window.matchMedia("(prefers-color-scheme: light)").matches
-    ? "light"
-    : "dark";
-}
-
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState(getInitialTheme);
+  const [theme, setTheme] = useState("dark"); // the site always starts in dark mode
 
-  // Every time the theme changes: put the "light" class on <html> (or take it
-  // off), and remember the choice for the next visit.
+  // Every time the theme changes: put the "light" class on <html> (or take
+  // it off). The choice isn't saved, so every visit starts dark again.
   useEffect(() => {
     document.documentElement.classList.toggle("light", theme === "light");
-    localStorage.setItem("theme", theme);
   }, [theme]);
 
   const isLight = theme === "light";
