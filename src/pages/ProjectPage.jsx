@@ -34,11 +34,16 @@ const ProjectPage = () => {
   return (
     <div className="container mx-auto p-4 glass rounded-ui text-[var(--generic-2)]">
       <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2 gap-2 justify-between">
-        <h1 className="text-3xl font-bold text-gradient-secondary">
-          {project.title}
-        </h1>
+        {/* Phones: badge on the same line as the title, pushed right */}
+        <div className="flex items-center justify-between gap-2">
+          <h1 className="text-3xl font-bold text-gradient-secondary">
+            {project.title}
+          </h1>
+          <ProjectBadges badges={project.badges} className="sm:hidden" />
+        </div>
         <div className="flex items-center gap-2 mb-2">
-          <ProjectBadges badges={project.badges} />
+          {/* Wider screens: badge just before the buttons */}
+          <ProjectBadges badges={project.badges} className="max-sm:hidden" />
           <a
             href={project.demo}
             target="_blank"

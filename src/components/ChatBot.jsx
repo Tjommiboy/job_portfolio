@@ -6,7 +6,7 @@ import { MessageCircle, Send, X } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
 
 export default function ChatBot() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [isOpen, setIsOpen] = useState(false);
@@ -30,10 +30,13 @@ export default function ChatBot() {
     setLoading(true);
 
     try {
+      // Always use the live function, also while developing locally.
+      // (To test the local emulator instead, put
+      // VITE_CHAT_URL=http://localhost:5001/my-portfolio-cd16e/us-central1/askAnthropic
+      // in a .env.local file.)
       const baseUrl =
-        window.location.hostname === "localhost"
-          ? "http://localhost:5001/my-portfolio-cd16e/us-central1/askAnthropic"
-          : "https://askanthropic-hdk7woyz5a-uc.a.run.app";
+        import.meta.env.VITE_CHAT_URL ||
+        "https://askanthropic-hdk7woyz5a-uc.a.run.app";
 
       const res = await fetch(baseUrl, {
         method: "POST",
@@ -42,6 +45,7 @@ export default function ChatBot() {
         },
         body: JSON.stringify({
           question: userMessage,
+          lang, // "en", "no" or "th": the bot answers in this language
         }),
       });
 
@@ -182,6 +186,7 @@ export default function ChatBot() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={t("chat.placeholder")}
+            lang={{ en: "en", no: "nb", th: "th" }[lang]} // spellcheck and keyboard hints
             aria-label={t("chat.question")}
             className="flex-1 min-w-0 px-3 py-2 text-sm rounded-ui bg-transparent border border-[var(--input-border)] text-[var(--natural-4)] placeholder:text-[var(--text-muted)]"
           />
