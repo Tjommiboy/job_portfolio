@@ -3,8 +3,10 @@ import { createPortal } from "react-dom";
 import ReactMarkdown from "react-markdown";
 import Draggable from "react-draggable";
 import { MessageCircle, Send, X } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageContext";
 
 export default function ChatBot() {
+  const { t } = useLanguage();
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [isOpen, setIsOpen] = useState(false);
@@ -58,7 +60,7 @@ export default function ChatBot() {
           ...prev,
           {
             sender: "ai",
-            text: "Error: no response",
+            text: t("chat.noResponse"),
           },
         ]);
       }
@@ -69,7 +71,7 @@ export default function ChatBot() {
         ...prev,
         {
           sender: "ai",
-          text: "Error: could not reach server",
+          text: t("chat.unreachable"),
         },
       ]);
     } finally {
@@ -101,7 +103,7 @@ export default function ChatBot() {
         onClick={() => setIsOpen(true)}
       >
         <MessageCircle className="size-5" aria-hidden="true" />
-        Open Chat
+        {t("chat.open")}
       </button>
     );
   }
@@ -119,12 +121,12 @@ export default function ChatBot() {
       >
         {/* Header */}
         <div className="flex justify-between items-center px-3 py-2 bg-gradient-title text-[var(--on-accent)] cursor-move">
-          <h2 className="text-base font-semibold">Portfolio Guide</h2>
+          <h2 className="text-base font-semibold">{t("chat.title")}</h2>
 
           <button
             className="size-8 flex items-center justify-center rounded-ui hover:bg-black/15 no-drag"
             onClick={() => setIsOpen(false)}
-            aria-label="Close chat"
+            aria-label={t("chat.close")}
           >
             <X className="size-4" aria-hidden="true" />
           </button>
@@ -179,14 +181,14 @@ export default function ChatBot() {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask me anything..."
-            aria-label="Your question"
+            placeholder={t("chat.placeholder")}
+            aria-label={t("chat.question")}
             className="flex-1 min-w-0 px-3 py-2 text-sm rounded-ui bg-transparent border border-[var(--input-border)] text-[var(--natural-4)] placeholder:text-[var(--text-muted)]"
           />
 
           <button
             type="submit"
-            aria-label="Send"
+            aria-label={t("chat.send")}
             className="size-9 shrink-0 flex items-center justify-center rounded-ui bg-gradient-title text-[var(--on-accent)] hover:opacity-90 transition-opacity"
           >
             <Send className="size-4" aria-hidden="true" />

@@ -4,10 +4,13 @@ import { FaLinkedin, FaGithub, FaFileAlt } from "react-icons/fa";
 import Calender from "./Calender";
 import ChatBot from "./ChatBot";
 import ThemeToggle from "./ThemeToggle";
+import LanguageToggle from "./LanguageToggle";
+import { useLanguage } from "../i18n/LanguageContext";
 import { Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const NavBar = () => {
+  const { t } = useLanguage();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const sidebarRef = useRef(null);
 
@@ -40,6 +43,17 @@ const NavBar = () => {
 
   return (
     <>
+      {/* Language and theme switches: top right of the page, level with the
+          "My Portfolio" title. On phones they sit left of the menu button,
+          and hide while the menu is open. */}
+      <div
+        className={`fixed z-[60] top-4 right-[60px] md:top-5 md:right-5 flex items-center gap-3 ${
+          isSidebarOpen ? "max-md:hidden" : ""
+        }`}
+      >
+        <LanguageToggle />
+        <ThemeToggle />
+      </div>
       {/* Toggle Button (Mobile Only) */}
       {!isSidebarOpen && (
         <header className="md:hidden glass sticky top-0 z-50 flex items-center justify-between px-3 py-2 border-x-0 border-t-0">
@@ -47,12 +61,12 @@ const NavBar = () => {
             to="/"
             className="font-display text-lg text-gradient-secondary font-bold"
           >
-            My Portfolio
+            {t("title")}
           </Link>
           <button
             onClick={() => setIsSidebarOpen(true)}
             className="size-9 shrink-0 flex items-center justify-center bg-gradient-title text-[var(--on-accent)] rounded-ui"
-            aria-label="Open menu"
+            aria-label={t("menu.open")}
             aria-expanded={isSidebarOpen}
           >
             <Menu className="size-5" aria-hidden="true" />
@@ -83,7 +97,7 @@ const NavBar = () => {
             <button
               onClick={closeSidebar}
               className="size-9 shrink-0 flex items-center justify-center bg-gradient-title text-[var(--on-accent)] rounded-ui"
-              aria-label="Close menu"
+              aria-label={t("menu.close")}
             >
               <X className="size-5" aria-hidden="true" />
             </button>
@@ -96,16 +110,15 @@ const NavBar = () => {
               <h2 className="text-xl text-gradient-secondary font-bold whitespace-nowrap">
                 {/* The title doubles as a "home" link, a common website habit */}
                 <Link to="/" onClick={closeSidebar}>
-                  My Portfolio
+                  {t("title")}
                 </Link>
               </h2>
-              <ThemeToggle />
             </div>
 
-            <NavItem to="/" label="Home" onClick={closeSidebar} />
-            <NavItem to="/Projects" label="Projects" onClick={closeSidebar} />
+            <NavItem to="/" label={t("nav.home")} onClick={closeSidebar} />
+            <NavItem to="/Projects" label={t("nav.projects")} onClick={closeSidebar} />
 
-            <NavItem to="/Contact" label="Contact" onClick={closeSidebar} />
+            <NavItem to="/Contact" label={t("nav.contact")} onClick={closeSidebar} />
           </div>
           <div className="nav-links">
             <a

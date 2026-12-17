@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import ProjectBadges from "./ProjectBadges";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const ProjectCard = ({ title, description, image, technologies, link, badges }) => {
+  const { t } = useLanguage();
   const isExternal = link?.startsWith("http");
 
   const CardContent = () => (
@@ -22,7 +24,7 @@ const ProjectCard = ({ title, description, image, technologies, link, badges }) 
         {description}
       </p>
 
-      <p className="text-xs mt-auto">Tech: {technologies}</p>
+      <p className="text-xs mt-auto">{t("project.tech")}: {technologies}</p>
     </div>
   );
 

@@ -1,9 +1,12 @@
 // ContactForm.jsx
+import { useLanguage } from "../i18n/LanguageContext";
+
 export default function ContactForm() {
+  const { t } = useLanguage();
   return (
     <div className="container mx-auto md:px-4 ">
       <h2 className="text-4xl font-bold mb-6 text-center block text-gradient-secondary  [text-shadow:0px_3px_8px_rgba(255,255,255,0.2)]">
-        Contact Me
+        {t("contact.title")}
       </h2>
       <div className="max-w-lg mx-auto glass rounded-ui p-5 md:p-8">
         {/* Step 1: CONNECT FORM */}
@@ -21,7 +24,7 @@ export default function ContactForm() {
               className="block text-sm font-medium mb-1 text-gradient-secondary  [text-shadow:0px_3px_8px_rgba(255,255,255,0.2)]"
               htmlFor="name"
             >
-              Name
+              {t("contact.name")}
             </label>
             <input
               type="text"
@@ -37,7 +40,7 @@ export default function ContactForm() {
               className="block text-sm font-medium mb-1 text-gradient-secondary [text-shadow:0px_3px_8px_rgba(255,255,255,0.2)]"
               htmlFor="email"
             >
-              Email
+              {t("contact.email")}
             </label>
             <input
               type="email"
@@ -53,7 +56,7 @@ export default function ContactForm() {
               className="block text-sm font-medium mb-1 text-gradient-secondary  [text-shadow:0px_3px_8px_rgba(255,255,255,0.2)]"
               htmlFor="message"
             >
-              Message
+              {t("contact.message")}
             </label>
             <textarea
               id="message"
@@ -69,7 +72,7 @@ export default function ContactForm() {
             type="submit"
             className="w-full text-white bg-orange-700 p-2 rounded-ui hover:bg-orange-800 transition-colors duration-200 hover:animate-pulse-once"
           >
-            Send Message
+            {t("contact.send")}
           </button>
         </form>
       </div>

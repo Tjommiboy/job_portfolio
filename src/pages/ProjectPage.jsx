@@ -2,9 +2,12 @@ import { useParams } from "react-router-dom";
 import { projectData } from "../projectData/projectData";
 import { useRef, useState } from "react";
 import ProjectBadges from "../components/ProjectBadges";
+import { localizeProject } from "../projectData/localizeProject";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const ProjectPage = () => {
   const { projectId } = useParams();
+  const { lang, t } = useLanguage();
   const [showReflections, setShowReflections] = useState(false);
   const [enlarged, setEnlarged] = useState(null); // the screenshot shown big
   const dialogRef = useRef(null);
@@ -19,10 +22,13 @@ const ProjectPage = () => {
   function toggleReflections() {
     setShowReflections((prev) => !prev);
   }
-  const project = projectData.find((p) => p.id === projectId);
+  const project = localizeProject(
+    projectData.find((p) => p.id === projectId),
+    lang
+  );
 
   if (!project) {
-    return <div className="text-center p-4">Project not found.</div>;
+    return <div className="text-center p-4">{t("project.notFound")}</div>;
   }
 
   return (
@@ -39,7 +45,7 @@ const ProjectPage = () => {
             rel="noopener noreferrer"
             className="bg-gradient-to-r from-orange-500/90 to-yellow-600/60 text-white font-semibold rounded-ui px-4 py-2 shadow-md hover:shadow-xl transform hover:scale-105 transition-all duration-300 hover:bg-gradient-to-r hover:from-orange-500/90 hover:to-yellow-600/90"
           >
-            View Website
+            {t("project.website")}
           </a>
 
           {/* Repo button: more serious / professional */}
@@ -49,7 +55,7 @@ const ProjectPage = () => {
             rel="noopener noreferrer"
             className="bg-gradient-to-r from-orange-500/90 to-yellow-600/60 text-white font-semibold rounded-ui px-4 py-2 shadow-md hover:shadow-xl transform hover:scale-105 transition-all duration-300 hover:bg-gradient-to-r hover:from-orange-500/90 hover:to-orange-600/90"
           >
-            View Repo
+            {t("project.repo")}
           </a>
         </div>
       </div>
@@ -58,7 +64,7 @@ const ProjectPage = () => {
           <p className="mb-2">{project.description}</p>
 
           <h2 className="mt-4 mb-2 text-sm font-semibold uppercase tracking-wide">
-            Features
+            {t("project.features")}
           </h2>
           {/* list-disc = bullet points; marker: colours only the bullets;
               sm:columns-2 = two columns from 640px up */}
@@ -71,7 +77,7 @@ const ProjectPage = () => {
 
         {/* Small thumbnails; click (or Enter) to see one full size */}
         <h2 className="mt-4 mb-2 text-sm font-semibold uppercase tracking-wide">
-          Screenshots
+          {t("project.screenshots")}
         </h2>
         <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2">
           {project.images.map((src, index) => (
@@ -79,12 +85,12 @@ const ProjectPage = () => {
               key={index}
               type="button"
               onClick={() => openImage(index)}
-              aria-label={`Enlarge screenshot ${index + 1}`}
+              aria-label={`${t("project.enlarge")} ${index + 1}`}
               className="rounded-ui overflow-hidden hover:opacity-80 transition-opacity"
             >
               <img
                 src={src}
-                alt={`${project.title} screenshot ${index + 1}`}
+                alt={`${project.title} ${t("project.screenshot")} ${index + 1}`}
                 className="w-full aspect-[4/3] object-cover object-top"
               />
             </button>
@@ -101,13 +107,13 @@ const ProjectPage = () => {
         {enlarged !== null && (
           <img
             src={project.images[enlarged]}
-            alt={`${project.title} screenshot ${enlarged + 1}, full size`}
+            alt={`${project.title} ${t("project.screenshot")} ${enlarged + 1}, ${t("project.fullSize")}`}
             className="max-w-[95vw] max-h-[78vh] object-contain"
           />
         )}
         <form method="dialog" className="text-center">
           <button className="mt-2 px-4 py-2 rounded-ui bg-orange-700 text-white">
-            Close
+            {t("project.close")}
           </button>
         </form>
       </dialog>
@@ -118,7 +124,7 @@ const ProjectPage = () => {
           onClick={toggleReflections}
           className="bg-gradient-to-r from-gray-300/70 to-gray-400/70 text-gray-800 font-semibold rounded-ui px-4 py-2 shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-300 hover:bg-gradient-to-r hover:from-gray-300/90 hover:to-gray-400/90 hover:text-gray-900 "
         >
-          {showReflections ? "Hide Reflections" : "Project Reflections"}
+          {showReflections ? t("project.hideReflections") : t("project.showReflections")}
         </button>
       </div>
 
@@ -132,7 +138,7 @@ const ProjectPage = () => {
         </div>
       )}
 
-      <h2 className="mt-6 text-xl font-semibold">Built with:</h2>
+      <h2 className="mt-6 text-xl font-semibold">{t("project.builtWith")}</h2>
       <section className="flex mt-2">
         <ul className="flex bg-amber-200/20 p-2 rounded-ui flex-wrap gap-4 p-0 list-none">
           {project.techStack.map((tech) => (
@@ -143,7 +149,7 @@ const ProjectPage = () => {
               {tech.logo && (
                 <img
                   src={tech.logo}
-                  alt={`${tech.name} logo`}
+                  alt={`${tech.name} ${t("project.logo")}`}
                   width="24"
                   height="24"
                 />

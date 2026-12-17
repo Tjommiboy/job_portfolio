@@ -306,7 +306,15 @@ h1,
 h2,
 h3,
 .font-display {
-  font-family: "Syne", ui-sans-serif, system-ui, sans-serif;
+  /* Syne has no Thai letters, so Thai text falls through to Noto Sans Thai */
+  font-family: "Syne", "Noto Sans Thai", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Thai: use Noto Sans Thai for body text too, with a little more line
+   height, because Thai has tone marks above and vowels below the line. */
+html[lang="th"] body {
+  font-family: "Noto Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.7;
 }
 
 /* The selected menu item. Dark mode: the soft site gradient.
