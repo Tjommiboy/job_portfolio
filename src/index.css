@@ -39,32 +39,32 @@ select:focus-visible,
   --natural-7: #a8aabc;
   --natural-8: #ac8500;
   --natural-9: #725400;
-  --transparent-bg: rgba(60, 60, 60, 0.8);
-  --color-bg: 12 16 24;
+  --transparent-bg: rgba(3, 50, 87, 0.85);
+  --color-bg: 2 18 41; /* deep navy */
   --gradient-primary: linear-gradient(to right, #0d9488, #0891b2);
-  --gradient-secondary: linear-gradient(to right, #f97316, #f59e0b);
+  --gradient-secondary: linear-gradient(to right, #22b8d6, #48cae4); /* dark mode accent: sunlit-water cyan */
+  --gradient-text: linear-gradient(to right, #8be4f5, #c4f3fb); /* lighter cyan for gradient text, readable over the glow */
 
   /* Theme colours (dark mode values). html.light below swaps them. */
   --text-strong: #ffffff; /* big headings */
-  --text-muted: rgb(255 251 235 / 0.6); /* sidebar links, clock */
-  --input-text: #fdba74; /* contact form text */
-  --chip-bg: #4b5563; /* "Built with" tags */
-  --title-via: #fde68a; /* project card title gradient */
-  --title-end: #fef9c3;
-  --input-border: #6b7b8a; /* form field outline (needs 3:1 contrast) */
+  --text-muted: rgb(224 242 254 / 0.75); /* sidebar links, clock */
+  --input-text: #9fe7f5; /* contact form text */
+  --chip-bg: #0b3a5a; /* "Built with" tags */
+  --input-border: #5aa5c6; /* form field outline (needs 3:1 contrast) */
 
   /* Corner rounding for the whole site: change it here, it changes everywhere */
   --radius-ui: 6px;
-  --on-accent: #0f172a; /* icon/text colour on the orange gradient */
+  --on-accent: #021e3b; /* icon/text colour on the accent gradient */
+  --bubble-bg: rgb(255 255 255 / 0.08); /* chat: the guide's message bubbles */
 
   /* Glass panels (dark mode values) */
   --glass-tint: rgb(
-    16 19 26 / 0.6
+    2 24 48 / 0.6
   ); /* the colour of the glass: this is what keeps text readable */
-  --glass-edge: rgb(255 255 255 / 0.12); /* thin bright edge */
+  --glass-edge: rgb(125 211 232 / 0.18); /* thin bright edge */
   --glass-shine: rgb(255 255 255 / 0.08); /* light catching the top edge */
-  --glass-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
-  --glass-solid: rgb(24 27 34); /* used when glass is switched off */
+  --glass-shadow: 0 8px 24px rgb(0 5 15 / 0.45);
+  --glass-solid: rgb(4 28 54); /* used when glass is switched off */
 }
 
 /* LIGHT MODE: ThemeToggle puts class="light" on <html>.
@@ -72,30 +72,29 @@ select:focus-visible,
    var(--...) picks up the new colours automatically. */
 html.light {
   color-scheme: light;
-  --color-bg: 236 231 223; /* panels: soft warm off-white, not pure white */
+  --color-bg: 255 250 243; /* panels: soft warm off-white, not pure white */
   --transparent-bg: rgba(255, 255, 255, 0.85);
   --generic-2: #2f4f4c; /* body text: dark teal instead of light teal */
   --natural-4: #1f2937;
   --text-strong: #0f172a;
   --text-muted: #334155;
-  --input-text: #9a3412;
-  --chip-bg: #e2e8f0;
-  --title-via: #d97706;
-  --title-end: #b45309;
+  --input-text: #4f5d1c;
+  --chip-bg: #e9ecc8; /* pale leaf chips */
   --input-border: #635a50;
   --on-accent: #ffffff; /* white on the dark brown gradient */
-  --glass-tint: rgb(236 231 223 / 0.6);
+  --bubble-bg: rgb(0 0 0 / 0.06);
+  --glass-tint: rgb(253 252 243 / 0.66);
   --glass-edge: rgb(255 255 255 / 0.55);
   --glass-shine: rgb(255 255 255 / 0.5);
-  --glass-shadow: 0 8px 24px rgb(80 60 40 / 0.12);
-  --glass-solid: rgb(232 227 218);
+  --glass-shadow: 0 8px 24px rgb(70 75 30 / 0.14);
+  --glass-solid: rgb(252 251 242);
 }
 
 /* WCAG contrast: the orange/yellow gradient text is too pale on the light
    sand, so in light mode every gradient text uses darker orange-brown. */
 html.light .bg-clip-text,
 html.light .text-gradient-secondary {
-  background-image: linear-gradient(to right, #7c2d12, #78350f);
+  background-image: linear-gradient(to right, #5b6b1f, #3f4a17); /* deep leaf olive */
 }
 .gradient-text {
   background: var(--gradient-primary);
@@ -116,7 +115,7 @@ html.light .text-gradient-secondary {
 }
 @layer utilities {
   .text-gradient-secondary {
-    background-image: var(--gradient-secondary);
+    background-image: var(--gradient-text);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -126,36 +125,29 @@ html.light .text-gradient-secondary {
   --color-darkBg: #111827;
 }
 
-/* Background: dark sand dunes drawn with CSS gradients (no image file).
-   The layers are listed top to bottom; the first one is drawn on top. */
+/* Background (dark mode): deep ocean, inspired by an underwater photo.
+   Drawn with CSS gradients, no image file. First layer is drawn on top. */
 body {
-  background-color: #121214;
+  background-color: #010a1e;
   background-image:
-    /* 1: shadow towards the bottom-right corner */
-    linear-gradient(145deg, transparent 35%, rgba(0, 0, 0, 0.65) 100%),
-    /* 2: the dune ridges, kept calm: one set of wide, soft waves.
-       Rings from a centre far off-screen, so you only see gentle curves. */
-    repeating-radial-gradient(
-        ellipse 150% 100% at 115% 160%,
-        transparent 0,
-        rgba(255, 255, 255, 0.03) 40px,
-        transparent 70px,
-        rgba(0, 0, 0, 0.2) 100px,
-        transparent 130px
-      ),
-    /* 3: a faint second patch of light, off-centre */
+    /* 1: the water gets darker the deeper you look (bottom of the screen) */
+    linear-gradient(to bottom, transparent 35%, rgba(1, 10, 30, 0.85) 100%),
+    /* 2: sun rays: thin slices of light fanning out from above the top edge */
+    repeating-conic-gradient(
+      from 150deg at 50% -20%,
+      rgba(37, 190, 218, 0.03) 0deg,
+      transparent 7deg 11deg,
+      rgba(37, 190, 218, 0.03) 18deg
+    ),
+    /* 3: the bright glow where the light enters the water */
     radial-gradient(
-        ellipse 60% 40% at 70% 35%,
-        rgba(60, 60, 64, 0.25),
-        transparent 70%
-      ),
-    /* 4: soft light from the top-left */
-    radial-gradient(
-        ellipse 90% 70% at 20% 15%,
-        #38383b 0%,
-        #202023 45%,
-        #121214 85%
-      );
+      ellipse 70% 55% at 50% -5%,
+      rgba(37, 190, 218, 0.4) 0%,
+      rgba(7, 128, 166, 0.3) 35%,
+      transparent 75%
+    ),
+    /* 4: the water itself: blue at the top, midnight at the bottom */
+    linear-gradient(to bottom, #034971 0%, #021e3b 50%, #010a1e 100%);
   background-size: 100% 100%;
   background-attachment: fixed; /* stays still while you scroll */
 }
@@ -163,28 +155,28 @@ body {
 /* Light mode background: the same dunes in pale sand.
    Same 4 layers as above; only the colours change. */
 html.light body {
-  background-color: #cbc3b6;
+  /* Light mode: a bright summer day in the park. Golden-green trees
+     at the top, a grassy bank across the middle, and calm water with
+     a gold reflection below. Kept pale so text stays readable. */
+  background-color: #f3f1d2;
   background-image:
-    linear-gradient(145deg, transparent 35%, rgba(120, 100, 80, 0.25) 100%),
-    repeating-radial-gradient(
-      ellipse 150% 100% at 115% 160%,
-      transparent 0,
-      rgba(255, 255, 255, 0.15) 40px,
-      transparent 70px,
-      rgba(120, 100, 80, 0.08) 100px,
-      transparent 130px
-    ),
-    radial-gradient(
-      ellipse 60% 40% at 70% 35%,
-      rgba(255, 255, 255, 0.12),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 90% 70% at 20% 15%,
-      #ded8ce 0%,
-      #cec6b9 45%,
-      #bdb3a4 85%
-    );
+    /* Textile: a faint linen weave */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.3 0 0 0 0 0.1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, rgba(70, 75, 30, 0.03) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0 1px, transparent 1px 4px),
+    /* 1-3: sunlit leaves: soft lime-gold patches across the top */
+    radial-gradient(ellipse 30% 22% at 20% 8%, rgba(214, 222, 90, 0.35), transparent 70%),
+    radial-gradient(ellipse 35% 25% at 55% 4%, rgba(230, 214, 70, 0.3), transparent 70%),
+    radial-gradient(ellipse 30% 22% at 88% 10%, rgba(200, 214, 80, 0.3), transparent 70%),
+    /* 4: the grassy bank: a soft green band across the middle */
+    linear-gradient(to bottom, transparent 46%, rgba(130, 160, 60, 0.14) 52%, transparent 58%),
+    /* 5: a see-through cream wash, so the photo below only shows faintly */
+    linear-gradient(to bottom, rgb(251 250 234 / 0.84), rgb(243 242 212 / 0.8) 45%, rgb(238 240 207 / 0.8) 55%, rgb(244 239 200 / 0.82) 75%, rgb(235 224 168 / 0.84)),
+    /* 6: the lake photo itself (a small, slightly blurred WebP) */
+    url("/images/summer-park.webp");
+  background-size: 160px 160px, auto, auto, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 
 .logo {
@@ -295,5 +287,44 @@ html.light .nav-links {
   background-image: var(--gradient-secondary);
 }
 html.light .bg-gradient-title {
-  background-image: linear-gradient(to right, #7c2d12, #78350f);
+  background-image: linear-gradient(to right, #5b6b1f, #3f4a17);
+}
+
+/* Chat window: same edge and shadow as the glass panels, but a solid
+   background, because it floats over pictures and must stay readable. */
+.chat-panel {
+  background-color: var(--glass-solid);
+  color: var(--natural-4);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-shine), var(--glass-shadow);
+}
+
+/* FONT: Syne (Google Fonts, loaded in index.html) for headings and the
+   site title. Body text keeps the default font, which is easier to read
+   in long paragraphs. */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Syne", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* The selected menu item. Dark mode: the soft site gradient.
+   Light mode: kept as the original bright orange, with dark text. */
+.nav-active {
+  background-image: var(--gradient-secondary);
+  color: #0f172a;
+}
+html.light .nav-active {
+  background-image: linear-gradient(to right, #8fbf3f, #c2cf4a); /* sunlit leaf green */
+  color: #0f172a;
+}
+
+/* Light mode: the "Open Chat" button uses leaf greens instead of
+   orange/rose, to match the summer park theme. */
+html.light .chat-open-btn {
+  background-image: linear-gradient(to right, rgb(143 191 63 / 0.3), rgb(194 207 74 / 0.3));
+}
+html.light .chat-open-btn:hover {
+  background-image: linear-gradient(to right, rgb(143 191 63 / 0.6), rgb(194 207 74 / 0.5));
 }

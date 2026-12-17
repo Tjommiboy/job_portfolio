@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import ReactMarkdown from "react-markdown";
 import Draggable from "react-draggable";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Send, X } from "lucide-react";
 
 export default function ChatBot() {
   const [messages, setMessages] = useState([]);
@@ -96,40 +97,43 @@ export default function ChatBot() {
   if (!isOpen) {
     return (
       <button
-        className="w-[90%] bg-gradient-to-r from-orange-400/30 to-rose-300/30 hover:from-orange-400/60 hover:to-rose-300/50 text-[var(--text-strong)] px-2 py-3 rounded-ui shadow-lg flex items-center transition-all duration-500 hover:scale-105 hover:shadow-xl mt-1"
+        className="chat-open-btn w-[90%] bg-gradient-to-r from-orange-400/30 to-rose-300/30 hover:from-orange-400/60 hover:to-rose-300/50 text-[var(--text-strong)] px-2 py-2 mt-1 gap-2 rounded-ui shadow-lg flex items-center transition-all duration-500 hover:scale-105 hover:shadow-xl"
         onClick={() => setIsOpen(true)}
       >
-        <MessageCircle className="size-5 mr-2" />
+        <MessageCircle className="size-5" aria-hidden="true" />
         Open Chat
       </button>
     );
   }
 
-  return (
+  // createPortal draws the chat window directly inside <body>, outside the
+  // sidebar. The sidebar's glass effect (backdrop-filter) and scrolling
+  // (overflow) would otherwise trap the window and cut it off.
+  return createPortal(
     <Draggable nodeRef={nodeRef} cancel=".no-drag">
       <div
         ref={nodeRef}
-        className="fixed bottom-4 left-70 bg-gray-900 text-white rounded-ui shadow-lg flex flex-col overflow-hidden
+        className="chat-panel fixed z-[100] bottom-4 left-4 md:left-[14rem] rounded-ui flex flex-col overflow-hidden
         w-11/12 max-w-sm md:w-96 lg:w-[320px]"
         style={{ height }}
       >
         {/* Header */}
-        <div className="flex justify-between items-center p-2 bg-gradient-to-r from-orange-400/40 to-rose-300/30 cursor-move">
-          <h2 className="text-lg font-semibold">Portfolio Guide</h2>
+        <div className="flex justify-between items-center px-3 py-2 bg-gradient-title text-[var(--on-accent)] cursor-move">
+          <h2 className="text-base font-semibold">Portfolio Guide</h2>
 
           <button
-            className="text-white px-2 py-1 hover:bg-gray-700 rounded-ui no-drag"
+            className="size-8 flex items-center justify-center rounded-ui hover:bg-black/15 no-drag"
             onClick={() => setIsOpen(false)}
             aria-label="Close chat"
           >
-            <span aria-hidden="true">X</span>
+            <X className="size-4" aria-hidden="true" />
           </button>
         </div>
 
         {/* Messages */}
         <div
           ref={chatContainerRef}
-          className="flex-1 overflow-y-auto p-2 space-y-2 no-drag"
+          className="flex-1 overflow-y-auto p-3 space-y-2 text-sm no-drag"
           aria-live="polite"
         >
           {messages.map((msg, i) => (
@@ -141,7 +145,9 @@ export default function ChatBot() {
             >
               <div
                 className={`inline-block px-3 py-2 rounded-ui break-words max-w-[80%] ${
-                  msg.sender === "user" ? "bg-blue-700" : "bg-gray-700"
+                  msg.sender === "user"
+                    ? "bg-gradient-title text-[var(--on-accent)]"
+                    : "bg-[var(--bubble-bg)]"
                 }`}
               >
                 {msg.sender === "ai" ? (
@@ -156,7 +162,7 @@ export default function ChatBot() {
           {/* Loading Spinner */}
           {loading && (
             <div className="flex justify-start">
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
             </div>
           )}
 
@@ -167,7 +173,7 @@ export default function ChatBot() {
         {/* Input */}
         <form
           onSubmit={handleSend}
-          className="flex gap-2 p-2 border-t border-gray-700 no-drag"
+          className="flex gap-2 p-2 border-t border-[var(--glass-edge)] no-drag"
         >
           <input
             type="text"
@@ -175,17 +181,19 @@ export default function ChatBot() {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask me anything..."
             aria-label="Your question"
-            className="flex-1 px-3 py-2 rounded-ui text-black"
+            className="flex-1 min-w-0 px-3 py-2 text-sm rounded-ui bg-transparent border border-[var(--input-border)] text-[var(--natural-4)] placeholder:text-[var(--text-muted)]"
           />
 
           <button
             type="submit"
-            className="bg-green-600 px-3 py-2 rounded-ui hover:bg-green-700 transition-colors"
+            aria-label="Send"
+            className="size-9 shrink-0 flex items-center justify-center rounded-ui bg-gradient-title text-[var(--on-accent)] hover:opacity-90 transition-opacity"
           >
-            Send
+            <Send className="size-4" aria-hidden="true" />
           </button>
         </form>
       </div>
-    </Draggable>
+    </Draggable>,
+    document.body
   );
 }

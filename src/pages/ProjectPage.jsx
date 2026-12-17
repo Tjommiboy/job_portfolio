@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { projectData } from "../projectData/projectData";
 import { useRef, useState } from "react";
+import ProjectBadges from "../components/ProjectBadges";
 
 const ProjectPage = () => {
   const { projectId } = useParams();
@@ -30,7 +31,8 @@ const ProjectPage = () => {
         <h1 className="text-3xl font-bold text-gradient-secondary">
           {project.title}
         </h1>
-        <div className="flex gap-2 mb-2">
+        <div className="flex items-center gap-2 mb-2">
+          <ProjectBadges badges={project.badges} />
           <a
             href={project.demo}
             target="_blank"

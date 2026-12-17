@@ -2,7 +2,7 @@
 export default function ContactForm() {
   return (
     <div className="container mx-auto md:px-4 ">
-      <h2 className="text-4xl font-bold mb-6 text-center block text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-400  [text-shadow:0px_3px_8px_rgba(255,255,255,0.2)]">
+      <h2 className="text-4xl font-bold mb-6 text-center block text-gradient-secondary  [text-shadow:0px_3px_8px_rgba(255,255,255,0.2)]">
         Contact Me
       </h2>
       <div className="max-w-lg mx-auto glass rounded-ui p-5 md:p-8">
@@ -18,7 +18,7 @@ export default function ContactForm() {
           {/* Step 2: ADD NAME ATTRIBUTES */}
           <div>
             <label
-              className="block text-sm font-medium mb-1 text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-400  [text-shadow:0px_3px_8px_rgba(255,255,255,0.2)]"
+              className="block text-sm font-medium mb-1 text-gradient-secondary  [text-shadow:0px_3px_8px_rgba(255,255,255,0.2)]"
               htmlFor="name"
             >
               Name
@@ -34,7 +34,7 @@ export default function ContactForm() {
 
           <div>
             <label
-              className="block text-sm font-medium mb-1 text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-400 [text-shadow:0px_3px_8px_rgba(255,255,255,0.2)]"
+              className="block text-sm font-medium mb-1 text-gradient-secondary [text-shadow:0px_3px_8px_rgba(255,255,255,0.2)]"
               htmlFor="email"
             >
               Email
@@ -50,7 +50,7 @@ export default function ContactForm() {
 
           <div>
             <label
-              className="block text-sm font-medium mb-1 text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-400  [text-shadow:0px_3px_8px_rgba(255,255,255,0.2)]"
+              className="block text-sm font-medium mb-1 text-gradient-secondary  [text-shadow:0px_3px_8px_rgba(255,255,255,0.2)]"
               htmlFor="message"
             >
               Message
