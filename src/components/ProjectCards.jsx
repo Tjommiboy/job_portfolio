@@ -1,13 +1,17 @@
 import { Link } from "react-router-dom";
+import ProjectBadges from "./ProjectBadges";
 
-const ProjectCard = ({ title, description, image, technologies, link }) => {
+const ProjectCard = ({ title, description, image, technologies, link, badges }) => {
   const isExternal = link?.startsWith("http");
 
   const CardContent = () => (
     <div className="flex flex-col h-full glass text-[var(--generic-2)] p-4 rounded-ui transition-shadow duration-300 cursor-pointer hover:bg-[var(--transparent-bg)] hover:text-[var(--natural-4)]group-hover:scale-110 ">
-      <h3 className="text-xl font-semibold mb-1 text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-[var(--title-via)] to-[var(--title-end)]">
-        {title}
-      </h3>
+      <div className="flex items-start justify-between gap-2 mb-1">
+        <h3 className="text-xl font-semibold text-gradient-secondary">
+          {title}
+        </h3>
+        <ProjectBadges badges={badges} className="shrink-0 mt-1" />
+      </div>
       <img
         src={image}
         alt={title}

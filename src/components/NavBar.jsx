@@ -5,6 +5,7 @@ import Calender from "./Calender";
 import ChatBot from "./ChatBot";
 import ThemeToggle from "./ThemeToggle";
 import { Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const NavBar = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -42,9 +43,12 @@ const NavBar = () => {
       {/* Toggle Button (Mobile Only) */}
       {!isSidebarOpen && (
         <header className="md:hidden glass sticky top-0 z-50 flex items-center justify-between px-3 py-2 border-x-0 border-t-0">
-          <span className="text-lg text-gradient-secondary font-bold">
+          <Link
+            to="/"
+            className="font-display text-lg text-gradient-secondary font-bold"
+          >
             My Portfolio
-          </span>
+          </Link>
           <button
             onClick={() => setIsSidebarOpen(true)}
             className="size-9 shrink-0 flex items-center justify-center bg-gradient-title text-[var(--on-accent)] rounded-ui"
@@ -88,9 +92,12 @@ const NavBar = () => {
 
         <nav className="flex flex-col justify-between h-full">
           <div className="space-y-2">
-            <div className="flex items-center justify-between w-[90%] mb-4">
-              <h2 className="text-xl text-gradient-secondary font-bold">
-                My Portfolio
+            <div className="flex items-center justify-between gap-2 w-full mb-4">
+              <h2 className="text-xl text-gradient-secondary font-bold whitespace-nowrap">
+                {/* The title doubles as a "home" link, a common website habit */}
+                <Link to="/" onClick={closeSidebar}>
+                  My Portfolio
+                </Link>
               </h2>
               <ThemeToggle />
             </div>

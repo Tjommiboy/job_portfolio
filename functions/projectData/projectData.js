@@ -268,7 +268,7 @@ export const projectData = [
     id: "Hjerterom",
     title: "Hjerterom",
     description:
-      "Website for Hjerterom, a second-hand shop and community meeting place in Bergen that gives donated items a new life. Visitors can browse the items for sale, buy or reserve them, see upcoming events and news from the shop, and find out how to volunteer. The shop's staff update the content themselves through Sanity CMS.",
+      "Live, in-use website for Hjerterom, a real second-hand shop and community meeting place in Bergen that gives donated items a new life. It has its own backend: a Sanity CMS where the shop's staff manage items, events and news themselves, without a developer. Visitors can browse the items for sale, buy or reserve them, see upcoming events and news from the shop, and find out how to volunteer.",
     technologies: ["Next.js", "TypeScript", "Sanity", "Vercel"],
     features: [
       "Item catalogue with category filters",

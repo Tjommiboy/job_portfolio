@@ -59,7 +59,7 @@ export default function Layout() {
 
       {/* relative: the leaving page is positioned inside <main>.
           overflow-x-hidden: hides pages while they are off to the side. */}
-      <main className="flex-grow p-3 md:p-6 overflow-x-hidden relative">
+      <main className="flex-grow p-3 md:p-6 md:pt-[60px] overflow-x-hidden relative">
         {/* AnimatePresence keeps the old page on screen until its "exit"
             animation is done. mode="popLayout" lets the old and new page
             move at the same time. initial={false}: no slide on first load. */}

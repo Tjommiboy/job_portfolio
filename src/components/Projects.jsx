@@ -10,7 +10,8 @@ const Projects = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
         <ProjectCard
           title="Hjerterom"
-          description="Website for a second-hand shop and community space in Bergen, with an item catalogue, events and news managed in Sanity CMS."
+          badges={["Live"]}
+          description="Live website for a real second-hand shop in Bergen, with its own backend: staff manage items, events and news in Sanity CMS."
           image="/images/hjerterom1.jpg"
           technologies="Next.js, TypeScript, React, Sanity CMS, Vercel"
           link="Hjerterom"
