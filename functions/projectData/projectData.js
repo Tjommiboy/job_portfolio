@@ -1,9 +1,9 @@
 export const projectData = [
   {
     id: "javascript_frameworks",
-    title: "JavaScript Frameworks",
+    title: "React eCommerce Store",
     description:
-      "To apply React knowledge by building a functional, responsive eCommerce store using the Noroff Online Shop API.Lists all products from the API with a live search bar. Clicking a product takes you to its individual page.",
+      "Built a responsive eCommerce web app using React and the Noroff Online Shop API. The application fetches and displays products with a live search feature, allowing users to quickly find items. Each product has a dedicated page with detailed information, demonstrating dynamic routing and component-based architecture.",
     features: [
       "View Listings",
       "Add Item",
@@ -60,7 +60,7 @@ export const projectData = [
       "/images/JF_ShoppingCart.jpeg",
     ],
     repo: "https://github.com/Tjommiboy/javascript_framworks.git",
-    demo: "https://silver-seahorse-3817b9.netlify.app/",
+    demo: "https://jolly-gumdrop-4d9aac.netlify.app/",
   },
   {
     id: "Semester_Project",
@@ -118,9 +118,9 @@ export const projectData = [
   },
   {
     id: "Exam_Project",
-    title: "Exam Project 2",
+    title: "Holidaze",
     description:
-      "Developed a responsive front-end for Holidaze, a fictional accommodation booking platform. Note!: You must use a @stud.noroff.no email to register and log in successfully. Users can :",
+      "Developed a responsive front-end for Holidaze, a fictional accommodation booking platform built with the Noroff school´s  API . Users can :",
     technologies: ["React", "Tailwind", "Vite", "Figma", "Git", "Netlify"],
     features: [
       "View Listings",
@@ -189,15 +189,15 @@ export const projectData = [
     images: [
       "/images/holidayz (2).jpeg",
       "/images/holidayz (3).jpeg",
-      "/images/exam3.jpg",
-      "/images/exam4.jpg",
+      "/images/holidaze11.jpg",
+      "/images/holidaze12.jpg",
     ],
     repo: "https://github.com/Tjommiboy/project_exam2_.git",
-    demo: "https://inspiring-manatee-55dd8b.netlify.app/",
+    demo: "https://silver-dolphin-fa7efa.netlify.app/",
   },
   {
     id: "ReactCourse",
-    title: "React Course",
+    title: "Job Finder",
     description:
       " This project is a Job Listing App built during a React course. Please be aware of about 20+ sec spinn-up time on the Render backend server:). It’s a full-stack application that allows users to:",
     features: [
@@ -265,8 +265,143 @@ export const projectData = [
     demo: "https://brilliant-tapioca-188d28.netlify.app/",
   },
   {
+    id: "Endgame",
+    title: "Hangman",
+    description:
+      "Assembly: Endgame is a word‑guessing game (like Hangman) where players try to guess a hidden word by selecting letters. The app tracks correct and wrong guesses, updates the displayed word dynamically, and handles game-over conditions (win or lose). Throughout the project, you practice React concepts like:",
+    technologies: ["React", "Vite", "Figma", "Git", "Netlify"],
+    features: [
+      "Components",
+      "Props",
+      "UseState",
+      "side effects",
+      "conditional rendering",
+      "event handling",
+      "interactive UI elements",
+    ],
+    reflections: `Working on Assembly: Endgame helped me improve my understanding of React state and conditional rendering. I learned how to manage user input, track game progress, and update the UI dynamically based on correct and incorrect guesses. The project also strengthened my problem-solving skills by handling game logic such as win and lose conditions. Overall, it increased my confidence in building interactive React applications.`,
+    techStack: [
+      {
+        name: "HTML",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+      },
+      {
+        name: "CSS",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+      },
+      {
+        name: "JavaScript",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+      },
+      {
+        name: "React",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+      },
+      {
+        name: "React Router",
+        logo: "https://cdn.simpleicons.org/reactrouter/CA4245",
+      },
+      {
+        name: "CSS Modules",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", // reuse CSS icon
+      },
+      {
+        name: "Figma",
+        logo: "https://cdn.simpleicons.org/figma/F24E1E",
+      },
+
+      {
+        name: "Deployment with Netlify",
+        logo: "https://cdn.simpleicons.org/netlify/00C7B7",
+      },
+      {
+        name: "Form Validation",
+        logo: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/svgs/solid/check.svg",
+      },
+      {
+        name: "API Integration",
+      },
+    ],
+    images: [
+      "/images/LearnReact.jpg",
+      "/images/Endgame 2.png",
+      "/images/Endgame.png",
+      "/images/Endgame 4.png",
+    ],
+    repo: "https://github.com/Tjommiboy/hangman",
+    demo: "https://mellow-heliotrope-bbbc60.netlify.app/",
+  },
+  {
+    id: "Vendorform",
+    title: "Vendorform",
+    description:
+      "This vendor-form is created for company´s to evaluate vendors and their products.This project was built using Claude AI.",
+    technologies: ["React", "Vite", "Figma", "Git", "Netlify"],
+    features: [
+      "Components",
+      "Props",
+      "UseState",
+      "side effects",
+      "conditional rendering",
+      "event handling",
+      "interactive UI elements",
+    ],
+    reflections: `A key feature is the automatic weighted score calculation, which calculates the vendor’s overall score out of 100 and assigns a performance level from A (Partner) to D (At Risk) based on the result.`,
+    techStack: [
+      {
+        name: "HTML",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+      },
+      {
+        name: "CSS",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+      },
+      {
+        name: "JavaScript",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+      },
+      {
+        name: "React",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+      },
+      {
+        name: "React Router",
+        logo: "https://cdn.simpleicons.org/reactrouter/CA4245",
+      },
+      {
+        name: "CSS Modules",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", // reuse CSS icon
+      },
+      {
+        name: "Figma",
+        logo: "https://cdn.simpleicons.org/figma/F24E1E",
+      },
+
+      {
+        name: "Deployment with Netlify",
+        logo: "https://cdn.simpleicons.org/netlify/00C7B7",
+      },
+      {
+        name: "Form Validation",
+        logo: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/svgs/solid/check.svg",
+      },
+      {
+        name: "API Integration",
+      },
+    ],
+    images: [
+      "/images/vendorform.jpg",
+      "/images/vendor2.png",
+      "/images/vendor4.png",
+      "/images/vendor6.png",
+    ],
+    repo: "https://github.com/Tjommiboy/vendorform_evaluation",
+    demo: "https://jayform88.netlify.app/",
+  },
+  {
     id: "Hjerterom",
     title: "Hjerterom",
+    badges: ["Live"],
     description:
       "Live, in-use website for Hjerterom, a real second-hand shop and community meeting place in Bergen that gives donated items a new life. It has its own backend: a Sanity CMS where the shop's staff manage items, events and news themselves, without a developer. I also set up the shop's custom domain and several professional email addresses through Domene.no. Visitors can browse the items for sale, buy or reserve them, see upcoming events and news from the shop, and find out how to volunteer.",
     technologies: ["Next.js", "TypeScript", "Sanity", "Vercel"],
@@ -279,7 +414,7 @@ export const projectData = [
       "Contact page with map",
       "Custom domain with professional email addresses (Domene.no)",
     ],
-    reflections: `TODO: write your own reflections on the Hjerterom project here.`,
+    reflections: `TODO:add my reflection here`,
     techStack: [
       {
         name: "TypeScript",
@@ -308,6 +443,6 @@ export const projectData = [
       "/images/hjerterom3.jpg",
     ],
     repo: "https://github.com/Tjommiboy/hjerterom",
-    demo: "https://hjerterom-five.vercel.app/",
+    demo: "https://hjerteromibergen.org/",
   },
 ];
