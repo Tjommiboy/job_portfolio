@@ -268,7 +268,7 @@ export const projectData = [
     id: "Hjerterom",
     title: "Hjerterom",
     description:
-      "Live, in-use website for Hjerterom, a real second-hand shop and community meeting place in Bergen that gives donated items a new life. It has its own backend: a Sanity CMS where the shop's staff manage items, events and news themselves, without a developer. Visitors can browse the items for sale, buy or reserve them, see upcoming events and news from the shop, and find out how to volunteer.",
+      "Live, in-use website for Hjerterom, a real second-hand shop and community meeting place in Bergen that gives donated items a new life. It has its own backend: a Sanity CMS where the shop's staff manage items, events and news themselves, without a developer. I also set up the shop's custom domain and several professional email addresses through Domene.no. Visitors can browse the items for sale, buy or reserve them, see upcoming events and news from the shop, and find out how to volunteer.",
     technologies: ["Next.js", "TypeScript", "Sanity", "Vercel"],
     features: [
       "Item catalogue with category filters",
@@ -277,6 +277,7 @@ export const projectData = [
       "Content managed in Sanity CMS",
       "Volunteer and partner pages",
       "Contact page with map",
+      "Custom domain with professional email addresses (Domene.no)",
     ],
     reflections: `TODO: write your own reflections on the Hjerterom project here.`,
     techStack: [
