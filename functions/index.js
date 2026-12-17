@@ -9,8 +9,9 @@ import { projectData } from "./projectData/projectData.js";
 // Any other website's request is refused, so it can't spend your Anthropic credits.
 const ALLOWED_ORIGINS = [
   "https://anandchettyportfolio.netlify.app", // your live site
-  "http://localhost:5173", // Vite dev server on your Mac
 ];
+// Any port on your own Mac (Vite picks 5173, 5174, ... when one is busy)
+const LOCALHOST = /^http:\/\/localhost:\d+$/;
 
 // Simple rate limit: each visitor (IP address) gets at most
 // RATE_LIMIT_MAX questions per RATE_LIMIT_WINDOW_MS.
@@ -40,7 +41,7 @@ export const askAnthropic = onRequest(
   async (req, res) => {
     // Only allow your own site(s), not every website ("*")
     const origin = req.headers.origin;
-    if (!ALLOWED_ORIGINS.includes(origin)) {
+    if (!ALLOWED_ORIGINS.includes(origin) && !LOCALHOST.test(origin || "")) {
       return res.status(403).json({ error: "Origin not allowed" });
     }
     res.set("Access-Control-Allow-Origin", origin);
@@ -65,7 +66,11 @@ export const askAnthropic = onRequest(
     }
 
     try {
-      const { question } = req.body;
+      const { question, lang } = req.body;
+      // The site's chosen language. Only known values are used, so the
+      // visitor can't slip their own instructions in through this field.
+      const LANGUAGES = { en: "English", no: "Norwegian (bokmål)", th: "Thai" };
+      const language = LANGUAGES[lang] || "English";
       if (!question) {
         return res.status(400).json({ error: "Missing question" });
       }
@@ -83,6 +88,8 @@ Behavior & Tone:
 - Answer only within the portfolio context; if unsure, say you don't know
 - Explain project decisions, code snippets, or workflows concisely
 - Use bullet points if helpful; only expand if asked
+- Always answer in ${language}, the language the visitor has chosen on the site,
+  even if the project data below is written in another language
 
 ANAND'S PROJECTS:
 ${JSON.stringify(projectData, null, 2)}
