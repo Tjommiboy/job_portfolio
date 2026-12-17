@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageContext";
 
 export default function ThemeToggle() {
+  const { t } = useLanguage();
   const [theme, setTheme] = useState("dark"); // the site always starts in dark mode
 
   // Every time the theme changes: put the "light" class on <html> (or take
@@ -19,14 +21,10 @@ export default function ThemeToggle() {
       type="button"
       role="switch"
       aria-checked={isLight}
-      aria-label="Light mode"
-      title={isLight ? "Switch to dark mode" : "Switch to light mode"}
+      aria-label={t("theme.label")}
+      title={isLight ? t("theme.toDark") : t("theme.toLight")}
       onClick={() => setTheme(isLight ? "dark" : "light")}
-      className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors duration-300 ${
-        isLight
-          ? "bg-amber-200 border-amber-700"
-          : "bg-slate-700 border-slate-400"
-      }`}
+      className="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors duration-300 bg-slate-700 border-slate-400"
     >
       {/* The knob: slides right when light mode is on */}
       <span
@@ -36,9 +34,9 @@ export default function ThemeToggle() {
         }`}
       >
         {isLight ? (
-          <Sun className="size-2.5 text-amber-700" />
+          <Sun className="size-2.5 text-slate-800" />
         ) : (
-          <Moon className="size-2.5 text-slate-700" />
+          <Moon className="size-2.5 text-slate-800" />
         )}
       </span>
     </button>

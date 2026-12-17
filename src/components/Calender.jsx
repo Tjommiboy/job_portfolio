@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const Calender = () => {
+  const { t } = useLanguage();
+  const locale = t("locale");
   const [dateTime, setDateTime] = useState({ date: "", time: "" });
 
   useEffect(() => {
@@ -19,13 +22,13 @@ const Calender = () => {
       };
 
       setDateTime({
-        date: now.toLocaleDateString(undefined, dateOptions),
-        time: now.toLocaleTimeString(undefined, timeOptions),
+        date: now.toLocaleDateString(locale, dateOptions),
+        time: now.toLocaleTimeString(locale, timeOptions),
       });
     }, 1000);
 
     return () => clearInterval(interval); // cleanup on unmount
-  }, []);
+  }, [locale]);
 
   return (
     <div
